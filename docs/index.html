@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foundry</title>
+  <meta name="description" content="A factory that builds and maintains AI factories.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top" id="top">Foundry</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#intro">Intro</a>
+        <a href="#factories">Factories</a>
+        <a href="#skills">Skills map</a>
+        <a href="#origin">Origin</a>
+        <a href="#phases">Research</a>
+        <a href="#decisions">Decisions</a>
+        <a href="#releases">Releases</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="intro" aria-labelledby="intro-h">
+      <h1 id="intro-h">Foundry</h1>
+      <p class="tagline" data-slot="tagline"></p>
+      <div data-slot="intro"></div>
+      <h3>The standard production line</h3>
+      <ol class="pipeline" data-slot="pipeline"></ol>
+      <h3>Rules</h3>
+      <ul class="rules" data-slot="rules"></ul>
+    </section>
+
+    <section id="factories" aria-labelledby="factories-h">
+      <h2 id="factories-h">Factories</h2>
+      <p class="lead">The registry. Factories are named by the type of work they do.</p>
+      <div class="cards" data-slot="factories"></div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-h">
+      <h2 id="skills-h">Skills map</h2>
+      <p class="lead">Which techniques each step of the production line demonstrates. Honest tags: <span class="tag used">used</span> means it runs today, <span class="tag planned">planned</span> means it does not yet.</p>
+      <div class="filters" role="group" aria-label="Filter by technique" data-slot="filters"></div>
+      <div class="table-wrap">
+        <table class="skills">
+          <thead><tr><th>Step</th><th>Technique</th><th>Status</th><th>Where</th><th>How</th></tr></thead>
+          <tbody data-slot="skills"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="origin" aria-labelledby="origin-h">
+      <h2 id="origin-h">Origin</h2>
+      <div data-slot="origin"></div>
+    </section>
+
+    <section id="phases" aria-labelledby="phases-h">
+      <h2 id="phases-h">Research phases</h2>
+      <ol class="phases" data-slot="phases"></ol>
+    </section>
+
+    <section id="decisions" aria-labelledby="decisions-h">
+      <h2 id="decisions-h">Decision log</h2>
+      <div class="table-wrap">
+        <table class="decisions">
+          <thead><tr><th>Date</th><th>Decision</th><th>Why</th></tr></thead>
+          <tbody data-slot="decisions"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="releases" aria-labelledby="releases-h">
+      <h2 id="releases-h">Releases</h2>
+      <ul class="releases" data-slot="releases"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap" data-slot="footer"></div>
+  </footer>
+
+  <noscript><p class="wrap">This page renders from docs/data.js and needs JavaScript.</p></noscript>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -8,15 +8,17 @@ An **AI factory** is a set of agents, skills and rules that turns an input into 
 intake -> plan -> build -> gates -> reviewers -> human decision -> log
 ```
 
-Only the filling changes per domain:
+Docs: [docs/index.html](docs/index.html) (factory registry, skills map, decision log, releases).
 
-| Part      | Software factory   | Construction factory           | Research factory     |
-|-----------|--------------------|--------------------------------|----------------------|
-| Input     | GitHub issue       | design question, building task | question             |
-| Product   | pull request       | drawing, spec, materials list  | cited report         |
-| Gates     | tests, CI          | building code, budget, sizes   | sources checked      |
-| Reviewers | code, security, UX | structure, cost, electrics     | fact-check, bias     |
-| Human     | merge              | buy / build                    | act on it            |
+## Factories
+
+Named by the type of work, not by project.
+
+| Factory                      | Status  | Input                       | Product                                  | Reviewers                          | Human            |
+|------------------------------|---------|-----------------------------|------------------------------------------|------------------------------------|------------------|
+| Software Engineering Factory | in use  | GitHub issue                | pull request                             | code, security, UI, UX             | merge            |
+| Science Factory              | in use  | problem with a measurable target | change kept or archived vs baseline + lesson | blind review on a fixed rubric | act on result    |
+| Construction Factory         | planned | design question, building task | drawing, spec, materials list         | structure, energy, fire, inspector | buy / build      |
 
 ## What Foundry does
 
