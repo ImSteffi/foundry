@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Factories - Foundry</title>
+  <meta name="description" content="Foundry factory registry and skills map.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="factories">
+  <header class="site-header">
+    <div class="wrap wide bar">
+      <a class="brand" href="index.html">Foundry</a>
+      <nav class="nav" aria-label="Pages">
+        <a href="index.html">Home</a>
+        <a href="factories.html" aria-current="page">Factories</a>
+        <a href="research.html">Research</a>
+        <a href="decisions.html">Decisions</a>
+        <a href="releases.html">Releases</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <h1 class="title">Factories</h1>
+        <p class="subtitle">The registry. Factories are named by the type of work they do.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="registry-h">
+      <div class="wrap wide">
+        <h2 id="registry-h" class="sr-only">Registry</h2>
+        <div class="cards" data-slot="factories"></div>
+      </div>
+    </section>
+
+    <section class="band" id="skills" aria-labelledby="skills-h">
+      <div class="wrap wide">
+        <h2 id="skills-h">Skills map</h2>
+        <p class="lead center">Which techniques each step of the production line demonstrates. Honest tags: <span class="tag used">used</span> means it runs today, <span class="tag planned">planned</span> means it does not yet.</p>
+        <div class="filters" role="group" aria-label="Filter by technique" data-slot="filters"></div>
+        <div class="table-wrap">
+          <table class="skills">
+            <thead><tr><th>Step</th><th>Technique</th><th>Status</th><th>Where</th><th>How</th></tr></thead>
+            <tbody data-slot="skills"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap" data-slot="footer"></div>
+  </footer>
+
+  <noscript><p class="wrap">This page renders from docs/data.js and needs JavaScript.</p></noscript>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

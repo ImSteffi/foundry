@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decisions - Foundry</title>
+  <meta name="description" content="Foundry origin and decision log.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="decisions">
+  <header class="site-header">
+    <div class="wrap wide bar">
+      <a class="brand" href="index.html">Foundry</a>
+      <nav class="nav" aria-label="Pages">
+        <a href="index.html">Home</a>
+        <a href="factories.html">Factories</a>
+        <a href="research.html">Research</a>
+        <a href="decisions.html" aria-current="page">Decisions</a>
+        <a href="releases.html">Releases</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <h1 class="title">Decisions</h1>
+        <p class="subtitle">Why Foundry exists and every choice made along the way.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="origin-h">
+      <div class="wrap">
+        <h2 id="origin-h">Origin</h2>
+        <div class="prose" data-slot="origin"></div>
+        <h3>Ground rules</h3>
+        <ul class="rules" data-slot="rules"></ul>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="log-h">
+      <div class="wrap wide">
+        <h2 id="log-h">Decision log</h2>
+        <div class="table-wrap">
+          <table class="decisions">
+            <thead><tr><th>Date</th><th>Decision</th><th>Why</th></tr></thead>
+            <tbody data-slot="decisions"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap" data-slot="footer"></div>
+  </footer>
+
+  <noscript><p class="wrap">This page renders from docs/data.js and needs JavaScript.</p></noscript>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

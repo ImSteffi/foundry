@@ -1,7 +1,8 @@
 /*
  * Foundry docs - single source of truth.
- * Every decision, research phase, factory and release is recorded here.
- * index.html + app.js render the page from this object. No fetch, works over file://.
+ * Every decision, research entry, factory and release is recorded here.
+ * The pages (index, factories, research, decisions, releases) are rendered from
+ * this object by app.js. No fetch, works over file:// and on GitHub Pages.
  */
 window.FOUNDRY = {
   meta: {
@@ -151,12 +152,50 @@ window.FOUNDRY = {
     ]
   },
 
-  phases: [
-    { n: 1, name: "Study existing factories (software, science) and extract the shared skeleton", status: "next",    output: "DESIGN.md" },
-    { n: 2, name: "Common job log format",                                                          status: "planned", output: "Log spec + adapters for both factories" },
-    { n: 3, name: "Eval set per factory",                                                           status: "planned", output: "Eval sets that old and new versions can be run against" },
-    { n: 4, name: "Maintenance loop: weakest line -> one change -> old vs new -> human",            status: "planned", output: "First tested proposal" },
-    { n: 5, name: "Build a new factory from a domain description (Construction Factory)",           status: "planned", output: "Generated agents, skills, gates, folder layout" }
+  /*
+   * Research entries. To add one, append one object to this list:
+   *   id        short unique slug, used as the anchor on research.html (research.html#<id>)
+   *   phase     optional phase number in the build plan
+   *   date      "YYYY-MM-DD" when it was done or last updated; null while it has not started
+   *   title     one line
+   *   status    "done", "in progress", "next" or "planned" (sets the badge colour)
+   *   summary   2 to 4 sentences: the question and the answer so far
+   *   output    optional: the file or artifact it produces
+   *   findings  optional list of short strings, one per finding
+   *   links     optional list of { label: "...", href: "..." }; relative paths or full URLs
+   * Dated entries are shown newest first; undated ones are listed after them as the roadmap, in phase order.
+   */
+  research: [
+    {
+      id: "skeleton", phase: 1, date: null, status: "next",
+      title: "Study existing factories (software, science) and extract the shared skeleton",
+      summary: "Compare the Software Engineering and Science factories step by step: steps, files per job, gates, reviewer pattern, human decision points and logs. Write down what they share and where they differ.",
+      output: "DESIGN.md", findings: [], links: []
+    },
+    {
+      id: "log-format", phase: 2, date: null, status: "planned",
+      title: "Common job log format",
+      summary: "One log format that every factory writes, so jobs can be compared across factories and over time.",
+      output: "Log spec + adapters for both factories", findings: [], links: []
+    },
+    {
+      id: "eval-sets", phase: 3, date: null, status: "planned",
+      title: "Eval set per factory",
+      summary: "A fixed set of jobs per factory that an old and a new version can both be run against.",
+      output: "Eval sets that old and new versions can be run against", findings: [], links: []
+    },
+    {
+      id: "maintenance-loop", phase: 4, date: null, status: "planned",
+      title: "Maintenance loop: weakest line -> one change -> old vs new -> human",
+      summary: "Read the job logs, find the weakest production line, propose one change, run old against new on the same eval set and hand the result to a human.",
+      output: "First tested proposal", findings: [], links: []
+    },
+    {
+      id: "new-factory", phase: 5, date: null, status: "planned",
+      title: "Build a new factory from a domain description (Construction Factory)",
+      summary: "Generate the agents, skills, gates and folder layout of a new factory from a description of its domain, starting with construction.",
+      output: "Generated agents, skills, gates, folder layout", findings: [], links: []
+    }
   ],
 
   decisions: [
@@ -170,11 +209,14 @@ window.FOUNDRY = {
     { date: "2026-12-10", decision: "Specs go in as GitHub issues and the Software Engineering Factory builds Foundry.", why: "Dogfooding: Foundry is the first customer of a factory." },
     { date: "2026-12-10", decision: "Docs are plain HTML/CSS/JS in /docs with data.js as the single source.", why: "No build step, works by double-clicking, GitHub Pages can serve it as is." },
     { date: "2026-12-10", decision: "Science Factory keeps its internal name katsevabrik until a tested rename.", why: "Renaming a running factory is a change like any other: test it first." },
+    { date: "2026-12-10", decision: "Split the docs into separate pages: intro, factories, research, decisions, releases.", why: "One long page was hard to scan; each page now has one job, still rendered from data.js." },
     { date: "2026-12-10", decision: "OPEN: license compatibility of MIT with the GPL-3.0 upstream of the Software Engineering Factory.", why: "Must be settled before any upstream-derived files enter this repo. Until then only our own descriptions are included.", open: true }
   ],
 
+  // Releases, oldest first in this list; the page shows them newest first.
   releases: [
     { version: "v0.0.1", date: "2026-12-10", status: "released",   notes: "Repo created: README + MIT license" },
-    { version: "v0.0.2", date: null,         status: "unreleased", notes: "Docs page, factory registry, CLAUDE.md" }
+    { version: "v0.0.2", date: null,         status: "unreleased", notes: "Docs page, factory registry, CLAUDE.md" },
+    { version: "v0.0.3", date: null,         status: "unreleased", notes: "Docs split into separate pages" }
   ]
 };
