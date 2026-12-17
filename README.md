@@ -1,41 +1,37 @@
 # Foundry
 
-A factory that builds and maintains AI factories.
-
-An **AI factory** is a set of agents, skills and rules that turns an input into a product through fixed steps:
+Early design notes for a tool that sets up and maintains repeatable work pipelines: fixed steps from an input to a finished result, with checks and a person deciding at the end.
 
 ```
 intake -> plan -> build -> gates -> reviewers -> human decision -> log
 ```
 
-Docs: [docs/index.html](docs/index.html) (factory registry, skills map, decision log, releases).
+Docs: [docs/index.html](docs/index.html).
 
-## Factories
+## Pipelines
 
-Named by the type of work, not by project.
+| Pipeline | Status | Input | Result | Checked by | Person decides |
+|---|---|---|---|---|---|
+| Software | in use | GitHub issue | pull request | code, security, UI, UX reviewers | merge |
+| Experiments | in use | problem with a measurable target | change kept or dropped, compared to a baseline | blind review on a fixed list | what to do with the result |
+| Construction | planned | design question or building task | drawing, spec, materials list | structure, energy, fire, inspector | buy or build |
 
-| Factory                      | Status  | Input                       | Product                                  | Reviewers                          | Human            |
-|------------------------------|---------|-----------------------------|------------------------------------------|------------------------------------|------------------|
-| Software Engineering Factory | in use  | GitHub issue                | pull request                             | code, security, UI, UX             | merge            |
-| Science Factory              | in use  | problem with a measurable target | change kept or archived vs baseline + lesson | blind review on a fixed rubric | act on result    |
-| Construction Factory         | planned | design question, building task | drawing, spec, materials list         | structure, energy, fire, inspector | buy / build      |
+## What it should do
 
-## What Foundry does
-
-1. **Builds factories** - asks about a domain and outputs the agents, skills, gates and folder layout for a new factory.
-2. **Maintains factories** - reads each factory's job logs, finds the weakest production line, proposes one change, tests old vs new on the same eval set, and shows the numbers.
-3. **Shares improvements** - gates, reviewer patterns and the log format live in one library, so a fix in one factory becomes a proposal for the others.
+1. Set up a new pipeline for a kind of work: steps, checks and folder layout.
+2. Read each pipeline's job logs, find the weakest step, propose one change, and compare old and new on the same test set.
+3. Keep shared checks and the log format in one place, so a fix in one pipeline can be offered to the others.
 
 ## Rules
 
-- Foundry never edits a running factory directly. It only sends tested proposals.
-- A human approves every new factory and every change.
-- Every factory logs every job and has an eval set from day one.
+- It never changes a running pipeline directly, only sends tested proposals.
+- A person approves every new pipeline and every change.
+- Every pipeline logs every job and has a test set from the start.
 - Every maintenance run has a cost cap.
 
 ## Status
 
-Early design. Built with Claude Code.
+Early design.
 
 ## License
 
